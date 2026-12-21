@@ -1,0 +1,191 @@
+/* ---------- Money page (income, costs, loans, savings, week log) ---------- */
+.money-page { max-width: 1180px; margin: 0 auto; }
+.money-page h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.money-page .link-btn { color: var(--accent); }
+.mn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.mn-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mn-grid > .card, .mn-col > .card { margin-bottom: 0; }
+.mn-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mn-grid + .mn-grid, .mn-grid + .card { margin-top: 16px; }
+.mn-note { font-size: 12px; margin: 6px 0 0; }
+.mn-warn { color: var(--hl-mid, #c98500); }
+.mn-goodtext { color: var(--good-ink); }
+.mn-head-total { font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mn-head-total small { font-size: 12px; font-weight: 400; }
+
+/* category colours */
+.mn-c-house { background: var(--series-1); }
+.mn-c-sub { background: var(--series-7); }
+.mn-c-transport { background: var(--series-4); }
+.mn-c-food { background: var(--series-3); }
+.mn-c-clothes { background: var(--series-2); }
+.mn-c-care { background: #4fb3c8; }
+.mn-c-health { background: #2f9c95; }
+.mn-c-home { background: #a8794f; }
+.mn-c-tech { background: #5b6b8c; }
+.mn-c-learning { background: #8f6bd1; }
+.mn-c-gifts { background: #d65f8e; }
+.mn-c-bills { background: #b5524a; }
+.mn-c-fun { background: var(--series-5); }
+.mn-c-other { background: var(--axis); }
+.mn-c-loans { background: var(--series-8); }
+.mn-c-save { background: var(--good); }
+.mn-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-right: 6px; vertical-align: 0; }
+
+/* summary */
+.mn-summary { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 20px; padding: 16px 20px; }
+.mn-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mn-stat-label { font-size: 12px; color: var(--text-2); }
+.mn-stat b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mn-stat .muted { font-size: 12px; }
+.mn-stat.mn-good b { color: var(--good-ink); }
+.mn-stat.mn-bad b { color: var(--critical-ink); }
+.mn-empty ol { margin: 8px 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
+
+/* where it goes */
+.mn-stack { display: flex; height: 14px; border-radius: 99px; overflow: hidden; gap: 2px; margin-bottom: 14px; }
+.mn-stack i { display: block; height: 100%; min-width: 3px; }
+.mn-bars { display: flex; flex-direction: column; gap: 6px; }
+.mn-bar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 90px 92px; gap: 10px; align-items: center; font-size: 13px; }
+.mn-bar-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.mn-bar-name small { font-size: 11px; }
+.mn-track { display: block; height: 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.mn-track i { display: block; height: 100%; }
+.mn-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 550; }
+.mn-pct { font-size: 12px; text-align: right; }
+
+/* week log */
+.mn-weeknav { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-2); }
+.mn-weeknav span { min-width: 120px; text-align: center; }
+.mn-log { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+.mn-log .field { margin: 0; }
+.mn-log .primary-btn { margin-bottom: 1px; }
+.mn-grow { flex: 1 1 110px; }
+.mn-amt { flex: 0 1 100px; }
+.mn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mn-chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 4px; }
+.mn-chip b { font-variant-numeric: tabular-nums; }
+.mn-chip-total { border-color: var(--border-strong); }
+.mn-list, .mn-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mn-list li, .mn-items li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.mn-list li:first-child, .mn-items li:first-child { border-top: 0; }
+.mn-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mn-list-main small { font-size: 12px; }
+.mn-item-name { font-weight: 500; }
+.mn-list b, .mn-items b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mn-del { width: 26px; height: 26px; color: var(--muted); }
+.mn-row-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.mn-sub { margin-top: 16px !important; }
+.mn-weeks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.mn-wk { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 1px solid transparent; border-radius: 8px; padding: 4px 2px; cursor: pointer; color: inherit; font: inherit; }
+.mn-wk:hover { background: var(--hover); }
+.mn-wk.on { border-color: var(--border-strong); background: var(--surface-2); }
+.mn-wk-col { display: flex; flex-direction: column-reverse; justify-content: flex-start; width: 60%; max-width: 30px; height: 80px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+.mn-wk-col i { display: block; width: 100%; }
+.mn-wk-val { font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mn-wk-lbl { font-size: 10px; white-space: nowrap; }
+
+/* food */
+.mn-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mn-kv div { display: flex; flex-direction: column; gap: 1px; }
+.mn-kv span { font-size: 12px; }
+.mn-kv b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.mn-kv small { font-size: 11px; }
+
+/* forms */
+.mn-add { margin-top: 8px; display: inline-block; font-size: 13px; }
+.mn-adding, .mn-editing { background: var(--surface-2); border-radius: 8px; padding: 12px; margin-top: 8px; }
+.mn-items li.mn-editing { display: block; border-top: 0; }
+.mn-form { flex-wrap: wrap; gap: 0 10px; }
+.mn-form .field { flex: 1 1 120px; margin-bottom: 8px; }
+.mn-form .mn-grow { flex: 2 1 180px; }
+.mn-form .mn-amt { flex: 1 1 90px; }
+.mn-form-btns { flex: 1 1 100%; }
+.mn-bal { display: flex; gap: 4px; }
+.mn-bal input { width: 104px; padding: 3px 6px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+
+/* savings */
+.mn-term + .mn-term { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.mn-term h4 .muted { font-weight: 400; margin-left: 4px; }
+.mn-term .mn-items { margin-top: 6px; }
+.mn-goal { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.mn-goal .mn-track { flex: 1; max-width: 220px; }
+.mn-settings summary { cursor: pointer; font-size: 14px; font-weight: 550; }
+.mn-settings form { margin-top: 12px; gap: 12px; align-items: flex-end; }
+
+@media (max-width: 1000px) {
+  .mn-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mn-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .mn-grid { grid-template-columns: minmax(0, 1fr); }
+  .mn-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mn-bar { grid-template-columns: minmax(0, 1fr) 80px; }
+  .mn-bar .mn-track, .mn-bar .mn-pct { display: none; }
+  .mn-kv { grid-template-columns: minmax(0, 1fr); }
+  .mn-items li { flex-wrap: wrap; }
+  .mn-items li .mn-list-main { flex-basis: 100%; }
+}
+
+/* amenities groups, earnings, to-do money */
+.mn-group { margin: 10px 0 2px !important; font-size: 12px !important; color: var(--text-2); }
+.mn-group .muted { font-weight: 400; margin-left: 4px; }
+.mn-chip-earn b, .mn-earn b { color: var(--good-ink); }
+.mn-todo-tag { font-size: 11px; padding: 0 7px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--border-strong); }
+.mn-todo-spend { color: var(--text-2); }
+.mn-todo-earn { color: var(--good-ink); }
+.mn-todo-field { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px 0 !important; }
+.mn-todo-field legend { padding: 0 4px !important; }
+.mn-todo-field .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.mn-todo-field .row > .field { flex: 1 1 120px; margin-bottom: 10px; }
+.mn-ask .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.mn-ask .row > .field { flex: 1 1 140px; }
+
+/* cards stack in columns so short cards don't leave gaps */
+.mn-wall { columns: 2 440px; column-gap: 16px; }
+.mn-wall > .card { break-inside: avoid; display: block; margin: 0 0 16px; width: 100%; }
+.mn-wall + .card { margin-top: 0; }
+.mn-hide { display: none !important; }
+
+/* regular vs one-off in Where it goes */
+.mn-bar .mn-track { display: flex; }
+.mn-track i.mn-one, .mn-key.mn-one { opacity: 0.45; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.35) 0 3px, transparent 3px 6px); }
+.mn-legend { display: flex; gap: 16px; font-size: 12px; margin: 10px 0 0; }
+.mn-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mn-key { display: inline-block; width: 18px; height: 8px; border-radius: 99px; background: var(--text-2); }
+
+/* how Left over is worked out */
+.mn-leftover { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; background: var(--surface-2); }
+.mn-lo-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 110px; gap: 10px; align-items: baseline; padding: 4px 0; font-size: 13px; }
+.mn-lo-row b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 550; }
+.mn-lo-row small { display: block; font-size: 11px; }
+.mn-lo-head { font-size: 12px; color: var(--text-2); border-bottom: 1px solid var(--border); }
+.mn-lo-head b { font-weight: 500; }
+.mn-lo-total { border-top: 1px solid var(--border-strong); font-weight: 600; }
+.mn-lo-total b { font-size: 15px; }
+.mn-leftover .mn-note { margin: 6px 0 2px; color: var(--text-2); }
+@media (max-width: 760px) { .mn-lo-row { grid-template-columns: minmax(0, 1fr) 76px 84px; } }
+
+/* amenity stock buttons */
+.mn-items li { flex-wrap: wrap; }
+.mn-stock { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 2px; }
+.mn-stock-btn { font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.mn-stock-btn:hover { background: var(--hover); }
+.mn-stock-btn.on { color: #fff; border-color: transparent; background: var(--accent); }
+.mn-stock-btn.mn-st-spare.on, .mn-stock-btn.mn-st-full.on { background: var(--good); }
+.mn-stock-btn.mn-st-half.on, .mn-stock-btn.mn-st-low.on { background: var(--hl-mid, #c98500); }
+.mn-stock-btn.mn-st-buy.on { background: var(--critical); }
+.mn-stock-note { font-size: 12px; margin-left: 6px; color: var(--accent); }
+small.mn-stock-note { color: var(--muted); }
+
+/* Where it goes + Spending this week side by side; other sections in one box */
+.mn-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-bottom: 16px; }
+.mn-top > .card { margin: 0; }
+.mn-box { padding-top: 12px; }
+.mn-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.mn-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer; min-width: 92px; }
+.mn-tab small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mn-tab:hover { background: var(--hover); }
+.mn-tab.on { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); font-weight: 550; box-shadow: inset 0 -2px 0 var(--accent); }
+.mn-box-body > .card { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; }
+@media (max-width: 900px) { .mn-top { grid-template-columns: minmax(0, 1fr); } }

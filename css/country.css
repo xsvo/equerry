@@ -1,0 +1,41 @@
+/* Country profile (Outside page, js/country.js). */
+.cty-status { margin: 8px 0 16px; }
+
+.cty-bar { display: block; height: 8px; border-radius: 4px; background: var(--none-cell, var(--surface-2)); overflow: hidden; }
+.cty-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.cty-bar.oecd i { background: var(--muted); opacity: 0.6; }
+
+.cty-age { display: grid; grid-template-columns: 82px minmax(0, 1fr) 46px minmax(0, 0.7fr) 40px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+.cty-age b { font-variant-numeric: tabular-nums; text-align: right; }
+.cty-age small { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.cty-shares { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.cty-share { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 13px; }
+.cty-share > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cty-share b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 550; }
+
+.cty-seatbar { position: relative; display: flex; height: 16px; border-radius: 5px; overflow: hidden; background: var(--none-cell, var(--surface-2)); margin: 8px 0 6px; }
+.cty-seatbar i { display: block; height: 100%; border-right: 1px solid var(--surface); }
+.cty-majority { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); opacity: 0.7; }
+.cty-seatlist { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 13px; }
+.cty-seatlist b { font-variant-numeric: tabular-nums; }
+.cty-group { flex-basis: 100%; color: var(--text-2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 4px; }
+.cty-party i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+
+.cty-events { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+.cty-events li { font-size: 13px; line-height: 1.4; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 8px; }
+.cty-events time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cty-tags { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 1px; }
+.cty-tag { font-style: normal; font-size: 11px; padding: 0 6px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); white-space: nowrap; }
+.cty-tag.cty-law { color: var(--series-2); }
+.cty-tag.cty-econ { color: var(--series-3); }
+.cty-tag.cty-gov { color: var(--series-1); }
+
+.cty-ai { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; }
+.cty-ai-text { font-size: 13px; line-height: 1.5; margin-top: 10px; }
+
+@media (max-width: 600px) {
+  .cty-age { grid-template-columns: 70px minmax(0, 1fr) 44px; }
+  .cty-age > :nth-child(4), .cty-age > :nth-child(5) { display: none; }
+}
+.cty-in { font-weight: 400; font-size: 13px; }

@@ -1,0 +1,54 @@
+/* ---------- Diary page (what happened + medical diary) ---------- */
+.diary-page { max-width: 1180px; margin: 0 auto; }
+.dy-head { margin-bottom: 16px; }
+.dy-head h2 { margin: 0 0 2px; }
+.dy-head p { margin: 0; }
+.dy-saved { font-size: 12px; margin-left: auto; }
+
+.dy-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 0 16px; align-items: start; }
+@media (max-width: 900px) { .dy-grid { grid-template-columns: 1fr; } }
+
+.dy-text, .diary-page .settings-form textarea {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); font: inherit; line-height: 1.5; resize: vertical;
+}
+.dy-text { min-height: 180px; font-size: 15px; }
+
+.dy-flag { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+
+.dy-meds { list-style: none; margin: 0 0 8px; padding: 0; }
+.dy-meds li { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.dy-meds li:first-child { border-top: 0; }
+.dy-meds .text-btn { margin-left: auto; font-size: 12px; }
+.dy-none { margin: 0 0 8px; font-size: 13px; }
+.dy-med-add { display: grid; grid-template-columns: minmax(140px, 2fr) minmax(90px, 1fr) 110px auto; gap: 6px; }
+.dy-med-add input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; min-width: 0; }
+@media (max-width: 620px) { .dy-med-add { grid-template-columns: 1fr 1fr; } }
+.dy-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; }
+
+.dy-rows { display: flex; flex-direction: column; }
+.dy-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.dy-row:first-child { border-top: 0; }
+.dy-row > span { color: var(--text-2); }
+.dy-row > b { font-weight: 500; }
+
+.dy-filter { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dy-filter input[type=search] { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; width: 200px; }
+.dy-filter label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-2); }
+
+.dy-list { list-style: none; margin: 0; padding: 0; }
+.dy-list li { border-top: 1px solid var(--border); }
+.dy-list li:first-child { border-top: 0; }
+.dy-list button { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none; color: inherit; padding: 9px 6px; border-radius: 6px; font: inherit; cursor: pointer; }
+.dy-list button:hover { background: var(--hover); }
+.dy-list li.on button { background: var(--surface-2); }
+.dy-when { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.dy-first { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.dy-tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.dy-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); white-space: nowrap; }
+.dy-tag-doc { color: var(--critical-ink); border-color: currentColor; background: none; }
+.dy-tag-sy { color: var(--text); }
+@media (max-width: 620px) { .dy-list button { grid-template-columns: 1fr; gap: 2px; } .dy-tags { justify-content: flex-start; } }
+
+.dy-report-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.dy-report { margin: 12px 0 0; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; max-height: 520px; overflow: auto; }

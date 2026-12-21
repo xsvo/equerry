@@ -1,0 +1,43 @@
+/* Links between pages (js/links.js) */
+
+/* Food → Meals */
+.ln-meals .hl-datebar { margin-bottom: 10px; }
+.ln-meal-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ln-meal-add input[name="name"] { flex: 1 1 220px; min-width: 0; }
+.ln-meal-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.ln-meal-list li { display: grid; grid-template-columns: 80px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--border); }
+.ln-meal-list li:first-child { border-top: 0; }
+.ln-mtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ln-mtable th { text-align: left; font-weight: 550; color: var(--text-2); padding: 4px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ln-mtable td { padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ln-mtable td:first-child { white-space: nowrap; }
+.ln-mtable tr.ln-bad td { background: var(--fail-cell); }
+.table-scroll { overflow-x: auto; }
+
+/* Bars: foods on bad days, mood with people */
+.ln-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ln-bars li { display: grid; grid-template-columns: minmax(90px, 200px) 1fr minmax(110px, auto); gap: 10px; align-items: center; font-size: 13px; }
+.ln-bars li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.ln-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--critical); opacity: 0.75; }
+.ln-people .ln-bar i { opacity: 1; }
+.ln-bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-2); }
+
+/* Reader → Library */
+.ln-lib-hint { color: var(--accent); }
+.ln-lib-on { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-pick { position: fixed; z-index: 1000; width: 320px; max-height: 330px; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }
+.ln-pick input { width: 100%; }
+.ln-pick-list { overflow-y: auto; display: grid; gap: 2px; }
+.ln-pick-row { display: flex; gap: 8px; align-items: center; text-align: left; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; font: inherit; }
+.ln-pick-row:hover { background: var(--hover); }
+.ln-pick-row.ln-sug { background: var(--surface-2); }
+.ln-pick-row > span { display: grid; min-width: 0; }
+.ln-pick-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ln-pick-row .lb-mini-cover { width: 26px; height: 39px; flex: none; }
+.ln-posts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.ln-posts li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ln-posts li a { flex: 1 1 200px; min-width: 0; }
+
+/* Edit form */
+.ln-where .field[hidden] { display: none; }

@@ -1,0 +1,23 @@
+/* Phone version (html.phone, see index.html): only Today, Diary, Health,
+   Money and Settings, a bottom tab bar, bigger touch targets. */
+html.phone .nav-btn:not([data-phone]) { display: none; }
+@media (max-width: 760px) {
+  html.phone body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  html.phone .topbar { padding: 8px 12px; gap: 8px; position: static; backdrop-filter: none; background: var(--page); }
+  html.phone .brand .build { display: none; }
+  html.phone .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    background: var(--page); border-top: 1px solid var(--border);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+  html.phone .nav-btn { padding: 12px 2px; font-size: 0.92rem; text-align: center; border-radius: 8px; }
+  html.phone main { padding: 12px 10px 24px; }
+  html.phone .card { border-radius: 10px; }
+  html.phone button, html.phone input, html.phone select, html.phone textarea { font-size: 16px; }
+  html.phone .sync-form { flex-wrap: wrap; }
+  html.phone .sync-form input { flex: 1 1 100%; }
+  html.phone table { display: block; overflow-x: auto; }
+  html.phone svg { max-width: 100%; }
+  html.phone .modal, html.phone dialog { max-width: calc(100vw - 16px); }
+}

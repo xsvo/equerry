@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equerry</title>
+  <script>
+    // Opened from anywhere but this computer (the phone's web address): the
+    // phone version, which keeps Today, Diary, Health and Money and syncs
+    // through OneDrive by itself.
+    window.HT_PHONE = location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]phone\b/.test(location.search);
+    if (window.HT_PHONE) document.documentElement.classList.add('phone');
+  </script>
+  <meta name="theme-color" content="#2a78d6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M9 16.5l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/health.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/body.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/country.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/alerts.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/outside2.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/diary.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/food.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/money.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/money-bank.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/links.css?v=2026-12-21.1">
+  <link rel="stylesheet" href="css/phone.css?v=2026-12-21.1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Equerry <span class="build" title="Build of the app you are running">build 2026-12-21.1</span> <button class="save-pill busy" id="save-pill" data-action="nav" data-view="data" data-scroll="saving">Loading…</button></div>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-btn" data-phone data-action="nav" data-view="board">Today</button>
+      <button class="nav-btn" data-phone data-action="nav" data-view="diary">Diary</button>
+      <button class="nav-btn" data-action="nav" data-view="plan">Plan</button>
+      <button class="nav-btn" data-action="nav" data-view="outside">Outside</button>
+      <button class="nav-btn" data-phone data-action="nav" data-view="health">Health</button>
+      <button class="nav-btn" data-action="nav" data-view="food">Food</button>
+      <button class="nav-btn" data-phone data-action="nav" data-view="money">Money</button>
+      <button class="nav-btn" data-action="nav" data-view="reader">Reader</button>
+      <button class="nav-btn" data-action="nav" data-view="library">Library</button>
+      <button class="nav-btn" data-action="nav" data-view="cards">Cards</button>
+      <button class="nav-btn" data-action="nav" data-view="contacts">Contacts</button>
+      <button class="nav-btn" data-phone data-action="nav" data-view="data">Settings</button>
+    </nav>
+  </header>
+  <div id="save-bar" class="save-bar" role="alert" hidden></div>
+  <main id="main"></main>
+  <script>window.HT_BUILD = "2026-12-21.1";</script>
+
+  <script>
+    // Start-up problems (a script blocked or failing) are kept here and shown
+    // instead of a blank page.
+    window.HT_ERRS = [];
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'SCRIPT') HT_ERRS.push('Could not load ' + (t.getAttribute('src') || '').split('?')[0]);
+      else if (e.message) HT_ERRS.push(e.message + (e.filename ? ' (' + e.filename.split('/').pop().split('?')[0] + ':' + e.lineno + ')' : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      HT_ERRS.push(String((e.reason && e.reason.message) || e.reason));
+    });
+  </script>
+
+  <!-- Plain scripts (no build step) so the app opens straight from the file. -->
+  <script src="js/persist.js?v=2026-12-21.1"></script>
+  <script src="js/store.js?v=2026-12-21.1"></script>
+  <script>
+    // The rest of the app starts once the newest saved copy is loaded
+    // (this browser or the file on disk), so nothing shows old data.
+    (function () {
+      var files = ['body', 'stats', 'charts', 'planner', 'env', 'sky', 'country', 'alerts', 'world', 'outside', 'health-data', 'health', 'diary', 'food-data', 'food', 'money-bank', 'money', 'links', 'onedrive', 'sync', 'ai', 'app'];
+      var started = false;
+      function go() {
+        if (started) return;
+        started = true;
+        files.forEach(function (f) {
+          var s = document.createElement('script');
+          s.src = 'js/' + f + '.js?v=' + window.HT_BUILD;
+          s.async = false;
+          document.body.appendChild(s);
+        });
+      }
+      // If the page is still empty after a while, say why instead of staying blank.
+      function check() {
+        var main = document.getElementById('main');
+        if (main && main.children.length) return;
+        var pill = document.getElementById('save-pill');
+        if (pill && /Loading/.test(pill.textContent)) {
+          pill.textContent = 'Not started';
+          pill.className = 'save-pill bad';
+        }
+        var errs = HT_ERRS.length ? HT_ERRS.slice(0, 6) : [window.Store ? 'Still waiting for the saved data to load.' : 'Could not load js/store.js'];
+        var box = document.createElement('div');
+        box.className = 'start-fail';
+        box.innerHTML = '<p><b>Equerry did not start.</b></p><ul></ul><p><button class="small-btn" onclick="location.reload()">Reload</button></p>';
+        errs.forEach(function (m) {
+          var li = document.createElement('li');
+          li.textContent = m;
+          box.querySelector('ul').appendChild(li);
+        });
+        main.innerHTML = '';
+        main.appendChild(box);
+      }
+      setTimeout(check, 30000);
+      // The phone version works offline once opened (sw.js keeps the files).
+      if (window.HT_PHONE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+      if (!window.Store || !Store.ready) {
+        setTimeout(check, 1500);
+        return;
+      }
+      Store.ready.then(go, go);
+      // Note a slow start, so the message at 30 s can say what it was waiting on.
+      setTimeout(function () {
+        if (!started) HT_ERRS.push('Loading the saved data took over 25 s.');
+      }, 25000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ---------- Food page (recipes, shopping, prices) ---------- */
+.food-page { max-width: 1180px; margin: 0 auto; }
+.food-page h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.fd-small { font-size: 12px; }
+.fd-actions { margin-bottom: 14px; }
+.fd-grow { flex: 2 1 220px !important; }
+.food-page .row { flex-wrap: wrap; }
+.food-page .row > .field { flex: 1 1 140px; margin-bottom: 10px; }
+
+/* summary tiles */
+.fd-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; padding: 16px 20px; }
+.fd-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fd-stat-label { font-size: 12px; color: var(--text-2); }
+.fd-stat b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fd-stat .muted { font-size: 12px; }
+.fd-stat.fd-good b { color: var(--good-ink); }
+.fd-stat.fd-low b { color: var(--hl-mid, #c98500); }
+.fd-budget { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-2); }
+.fd-budget-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+.fd-budget-bar i { display: block; height: 100%; background: var(--good); }
+.fd-budget.over .fd-budget-bar i { background: var(--critical); }
+.fd-budget.over span { color: var(--critical-ink); }
+
+/* recipes */
+.fd-recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; margin-bottom: 16px; }
+.fd-recipes .card { margin-bottom: 0; }
+.fd-recipe.fd-off { opacity: 0.72; }
+.fd-recipe.fd-open { grid-column: 1 / -1; }
+.fd-recipe-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.fd-recipe-head h3 { font-size: 16px; }
+.fd-perweek { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.fd-perweek span { display: flex; flex-direction: column; align-items: center; min-width: 40px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.fd-perweek small { font-weight: 400; font-size: 11px; color: var(--muted); }
+.fd-perweek .small-btn { width: 28px; height: 28px; padding: 0; font-size: 16px; }
+.fd-per { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.fd-per div { display: flex; flex-direction: column; }
+.fd-per b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.fd-per span { font-size: 12px; color: var(--muted); }
+.fd-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.fd-badges:empty { display: none; }
+.fd-badge { font-size: 12px; font-weight: 550; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.fd-badge.fd-good { background: var(--hl-ok-bg, #dcf1dc); color: var(--good-ink); }
+.fd-badge.fd-mid { background: var(--hl-mid-bg, #fbefd4); color: var(--hl-mid, #c98500); }
+.fd-badge.fd-bad { background: var(--hl-bad-bg, #f8dedd); color: var(--critical-ink); }
+.fd-warn { color: var(--hl-mid, #c98500); }
+.fd-recipe-tools { margin-top: 8px; margin-left: -8px; }
+.fd-flag { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 999px; background: var(--hl-mid-bg, #fbefd4); color: var(--hl-mid, #c98500); white-space: nowrap; }
+.fd-method { margin-top: 12px; font-size: 14px; }
+.fd-method p { margin: 0; color: var(--text-2); }
+.fd-swaps { margin-top: 14px; }
+.fd-swaps ul, .fd-value ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fd-swaps li { display: flex; flex-direction: column; font-size: 14px; }
+.fd-swaps li .muted { font-size: 13px; }
+.fd-empty ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
+.fd-extras-list { margin: 0; color: var(--text-2); font-size: 14px; }
+
+/* tables */
+.fd-table-wrap { overflow-x: auto; margin-top: 12px; }
+.fd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fd-table th { text-align: left; font-weight: 500; color: var(--text-2); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+.fd-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.fd-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fd-table .link-btn { padding: 0; text-align: left; }
+.food-page .link-btn { color: var(--accent); }
+.fd-edit-row td { background: var(--surface-2); padding: 14px; }
+
+/* nutrition bars */
+.fd-nutrition .card-head { margin-bottom: 10px; }
+.fd-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.fd-inline select { padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.fd-nbar { display: grid; grid-template-columns: 120px 1fr 190px; gap: 12px; align-items: center; padding: 5px 0; font-size: 13px; }
+.fd-ntrack { height: 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.fd-ntrack i { display: block; height: 100%; }
+.fd-ntrack i.fd-good { background: var(--good); }
+.fd-ntrack i.fd-mid { background: var(--hl-mid, #c98500); opacity: 0.75; }
+.fd-ntrack i.fd-low { background: var(--hl-mid, #c98500); }
+.fd-ntrack i.fd-bad { background: var(--critical); }
+.fd-nval { font-variant-numeric: tabular-nums; }
+
+/* shopping */
+.fd-shop-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.fd-total { font-size: 18px; font-variant-numeric: tabular-nums; }
+.fd-buy { list-style: none; margin: 0; padding: 0; }
+.fd-buy li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.fd-buy li:first-child { border-top: 0; }
+.fd-buy li.got .fd-buy-name { text-decoration: line-through; color: var(--muted); }
+.fd-buy .num { margin-left: auto; font-variant-numeric: tabular-nums; min-width: 60px; text-align: right; }
+.fd-buy-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.fd-buy-main .muted { font-size: 12px; }
+.fd-buy-name { padding: 0 !important; text-align: left; font-size: 14px; font-weight: 550; color: var(--text) !important; }
+.fd-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.fd-later { opacity: 0.8; }
+.fd-where-rows { display: flex; flex-direction: column; }
+.fd-where-row { display: grid; grid-template-columns: minmax(130px, auto) 1fr auto; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 13px; align-items: baseline; }
+.fd-where-row:first-child { border-top: 0; }
+.fd-where-row.best { color: var(--good-ink); }
+.fd-where-row .num { font-variant-numeric: tabular-nums; font-size: 15px; }
+.fd-value-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.fd-value li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.fd-value li .link-btn { padding: 0; }
+
+/* prices */
+.fd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fd-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; color: var(--text); }
+button.fd-chip:hover { background: var(--hover); }
+.fd-x { border: 0; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 0 2px; cursor: pointer; }
+.fd-x:hover { color: var(--critical-ink); }
+.fd-inline-form { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+.card-head-row .fd-inline-form { margin-top: 0; }
+.fd-inline-form input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); min-width: 180px; }
+.fd-prices { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+.fd-prices legend { font-size: 12px; color: var(--text-2); padding: 0; margin-bottom: 6px; }
+.fd-price-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.fd-price-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.fd-price-row input, .fd-price-row select { padding: 5px 7px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.fd-price-row input[type=number] { width: 90px; }
+.fd-cur { color: var(--muted); margin-right: -4px; }
+.fd-del-price { color: var(--text-2); font-size: 12px; display: inline-flex; gap: 4px; align-items: center; }
+.fd-nutri { margin: 6px 0 14px; }
+.fd-nutri summary { cursor: pointer; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+.fd-nutri-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 10px; }
+.fd-item-form .field input::placeholder { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .fd-shop-grid { grid-template-columns: 1fr; }
+  .fd-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fd-nbar { grid-template-columns: 96px 1fr; }
+  .fd-nval { grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .fd-recipes { grid-template-columns: 1fr; }
+  .fd-per { grid-template-columns: repeat(2, 1fr); }
+  .fd-where-row { grid-template-columns: 1fr auto; }
+  .fd-where-row > span.muted { grid-column: 1 / -1; }
+}
+
+.fd-list .card-head-row { flex-wrap: nowrap; }
+
+/* meals (breakfast, lunch, dinner) */
+.fd-meal { margin-bottom: 18px; }
+.fd-meal-head { display: flex; align-items: baseline; gap: 10px; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 6px 2px 8px; margin-bottom: 12px; cursor: pointer; color: var(--text); text-align: left; font: inherit; }
+.fd-meal-head:hover h3 { color: var(--accent); }
+.fd-meal-head h3 { margin: 0; font-size: 17px; }
+.fd-meal-head .muted { font-size: 13px; }
+.fd-caret { width: 14px; color: var(--muted); font-size: 13px; }
+.fd-meal.fd-folded .fd-meal-head { margin-bottom: 0; }
+.fd-meal .fd-recipes { margin-bottom: 10px; }
+.fd-meal-empty { margin: 0 0 4px 26px; font-size: 13px; }
+.fd-more { margin-left: 2px; }
+
+/* shop for a recipe */
+.fd-cook-btn { padding: 5px 12px; font-size: 13px; }
+.fd-recipe.fd-cooking { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.fd-cookbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 16px; border-radius: 10px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); font-size: 14px; }
+.fd-cookbar > span { flex: 1 1 260px; }
+.fd-cook { border-color: var(--accent); }
+.fd-cook-chips { margin: 6px 0; }
+.fd-pick { border-color: var(--accent); }
+.fd-buy li.fd-hl, .fd-table tr.fd-hl td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.fd-buy li.fd-hl { padding-left: 8px; padding-right: 8px; border-radius: 6px; box-shadow: inset 3px 0 0 var(--accent); }
+.fd-table tr.fd-hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.fd-buy li.fd-have { background: transparent; box-shadow: inset 3px 0 0 var(--good); }
+.fd-buy li.fd-have .fd-buy-name { text-decoration: line-through; color: var(--muted); }
+.fd-have-tag { margin-left: auto; font-size: 12px; white-space: nowrap; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.fd-have .fd-have-tag { color: var(--good-ink); }
+.fd-for { font-size: 12px; color: var(--accent); font-weight: 550; }
+.fd-have .fd-for { color: var(--good-ink); }
+.fd-cook-list li { margin-top: 4px; border-top: 0; }
+.fd-cook-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; }
+.fd-need-shop { margin-top: 12px; }
+.fd-need-shop h4 { display: flex; justify-content: space-between; font-size: 14px; }
+.fd-need-shop .fd-buy li { margin-top: 4px; border-top: 0; }
+.fd-meal-more { margin-left: auto; font-size: 13px; color: var(--accent); }
+@keyframes fd-flash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
+.fd-recipe.fd-flash { animation: fd-flash 1.8s ease-out; scroll-margin-top: 70px; }
+.fd-bad-input { border-color: var(--critical) !important; outline: 2px solid color-mix(in srgb, var(--critical) 35%, transparent); }
+.fd-shopname { width: 140px; }
+
+/* buy mode: every week / now and then */
+.fd-mode { display: inline-block; font-size: 11px; font-weight: 550; padding: 0 7px; border-radius: 999px; white-space: nowrap; vertical-align: 1px; }
+.fd-mode-weekly { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.fd-mode-sometimes { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.fd-buyline { margin: 8px 0 0; font-size: 12px; }
+.fd-buyline .link-btn { padding: 0; display: inline-flex; gap: 6px; }
+.fd-modesw { display: inline-flex; vertical-align: middle; }
+.fd-modesw button { font-size: 11px; padding: 2px 8px; white-space: nowrap; }
+.fd-buycol { white-space: nowrap; }
+.fd-buycol .small-btn { font-size: 11px; padding: 2px 8px; margin-left: 4px; }
+.fd-due { white-space: nowrap; }
+.fd-items-table .fd-modesw { margin-top: 4px; }
+.fd-cook-list li .small-btn { flex-shrink: 0; }
+.fd-cook-list li.fd-edit-li { display: block; background: var(--surface-2); padding: 12px; border-radius: 8px; box-shadow: none; }
+.fd-where { font-size: 12px; }
+.fd-cook-empty .secondary-btn { margin-top: 4px; }
