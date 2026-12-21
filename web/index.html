@@ -71,7 +71,7 @@
     // The rest of the app starts once the newest saved copy is loaded
     // (this browser or the file on disk), so nothing shows old data.
     (function () {
-      var files = ['body', 'stats', 'charts', 'planner', 'env', 'sky', 'country', 'alerts', 'world', 'outside', 'health-data', 'health', 'diary', 'food-data', 'food', 'money-bank', 'money', 'links', 'onedrive', 'sync', 'ai', 'app'];
+      var files = ['body', 'stats', 'charts', 'planner', 'env', 'sky', 'country', 'alerts', 'world', 'outside', 'health-data', 'health', 'diary', 'food-data', 'food', 'money-bank', 'money', 'links', 'onedrive', 'androidfolder', 'sync', 'ai', 'app'];
       var started = false;
       function go() {
         if (started) return;
@@ -106,7 +106,7 @@
       }
       setTimeout(check, 30000);
       // The phone version works offline once opened (sw.js keeps the files).
-      if (window.HT_PHONE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+      if (window.HT_PHONE && !window.EquerryAndroid && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
       if (!window.Store || !Store.ready) {
         setTimeout(check, 1500);
         return;

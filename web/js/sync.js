@@ -28,8 +28,10 @@
   const SETTING_KEYS = ['lifeWorkH', 'lifeSleepH', 'lifeRetire'];
   const PHONE = !!window.HT_PHONE;
   const served = /^https?:$/.test(location.protocol) && !PHONE;
-  const active = served || (PHONE && !!window.OneDrive);
-  const OD = window.OneDrive;
+  // The phone: a folder handed over by the Android app, else OneDrive itself.
+  const OD = window.EquerryFolder || window.OneDrive;
+  const FOLDER = !!window.EquerryFolder;
+  const active = served || (PHONE && !!OD);
   const NOBASE = { nobase: true };
 
   const st = { info: null, err: '', lastSync: 0, busy: false, peers: [] };
@@ -155,7 +157,7 @@
         }
       }
       const s2 = OD.status();
-      return { folder: s2 === 'signed-in' ? 'OneDrive' : '', device: device(), ok: s2 === 'signed-in', peers, phone: s2, user: OD.user() };
+      return { folder: s2 === 'signed-in' ? (FOLDER ? OD.user() || 'folder' : 'OneDrive') : '', device: device(), ok: s2 === 'signed-in', peers, phone: s2, user: OD.user() };
     },
     async pull() {
       const me = device();
@@ -313,7 +315,11 @@
       <form class="sync-form settings-form" data-sync-phone>
         <input name="device" value="${esc(device())}" placeholder="Name" spellcheck="false" aria-label="This device">
         ${s2 === 'no-client' || st.showClient ? `<input name="client" value="${esc(OD.clientId())}" placeholder="Client ID" spellcheck="false" aria-label="Client ID">` : ''}
-        ${s2 === 'signed-in' ? '<button type="submit" class="secondary-btn">Save</button><button type="button" class="secondary-btn" data-sync="now">Sync now</button><button type="button" class="text-btn" data-sync="signout">Sign out</button>' : '<button type="submit" class="secondary-btn">Sign in</button>'}
+        ${
+          s2 === 'signed-in'
+            ? '<button type="submit" class="secondary-btn">Save</button><button type="button" class="secondary-btn" data-sync="now">Sync now</button>' + (FOLDER ? '<button type="button" class="text-btn" data-sync="pick">' + esc(OD.user() || 'Folder') + '</button>' : '<button type="button" class="text-btn" data-sync="signout">Sign out</button>')
+            : `<button type="submit" class="secondary-btn">${FOLDER ? 'Choose folder' : 'Sign in'}</button>`
+        }
       </form>
       ${s2 === 'no-client' || st.showClient ? `<p class="sync-status"><code>${esc(OD.redirectUri())}</code></p>` : ''}
     </section>`;
@@ -386,6 +392,9 @@
     if (b.dataset.sync === 'now') {
       b.blur();
       await syncNow();
+    } else if (b.dataset.sync === 'pick') {
+      b.blur();
+      OD.signIn();
     } else if (b.dataset.sync === 'signout') {
       OD.signOut();
       st.peers = [];
@@ -417,7 +426,12 @@
     await syncNow();
   }
   if (PHONE && active) {
-    OD.onChange(() => paint());
+    OD.onChange(() => {
+      paint();
+      if (OD.status() !== 'signed-in') return;
+      lastPushed = null;
+      loadInfo().then(() => on() && syncNow());
+    });
     S.subscribe(schedulePush);
     setInterval(() => {
       if (document.visibilityState === 'visible') syncNow();

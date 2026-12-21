@@ -1,0 +1,39 @@
+name: APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Web files into the app
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp -r web/. android/app/src/main/assets/
+          rm -f android/app/src/main/assets/sw.js
+      - name: Build APK (unsigned)
+        working-directory: android
+        run: |
+          export VERSION_CODE=${{ github.run_number }}
+          export VERSION_NAME="$(sed -n 's/^Equerry build //p' ../web/VERSION.txt | head -1)"
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/equerry-unsigned.apk"
+      - name: Put it on the "unsigned" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view unsigned >/dev/null 2>&1 || gh release create unsigned --title unsigned --notes "Unsigned build; signed copies are made off GitHub." --prerelease
+          gh release upload unsigned "$RUNNER_TEMP/equerry-unsigned.apk" --clobber
