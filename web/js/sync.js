@@ -151,7 +151,7 @@
       let peers = [];
       if (signed) {
         try {
-          peers = (await OD.list()).filter((f) => /\.json$/.test(f.name) && f.name !== device() + '.json').map((f) => ({ device: f.name.slice(0, -5), modified: f.modified }));
+          peers = (await OD.list()).filter((f) => /\.json$/.test(f.name) && !f.own && f.name !== device() + '.json').map((f) => ({ device: f.name.slice(0, -5), modified: f.modified }));
         } catch (e) {
           if (!e.signedOut) throw e;
         }
@@ -164,7 +164,7 @@
       const out = [];
       for (const f of await OD.list()) {
         const dev = f.name.slice(0, -5);
-        if (!/\.json$/.test(f.name) || dev === me) continue;
+        if (!/\.json$/.test(f.name) || f.own || dev === me) continue;
         const base = await kvGet('base:' + dev);
         if (base && base.etag && base.etag === f.etag) continue;
         let peer;
@@ -318,7 +318,7 @@
         ${
           s2 === 'signed-in'
             ? '<button type="submit" class="secondary-btn">Save</button><button type="button" class="secondary-btn" data-sync="now">Sync now</button>' + (FOLDER ? '<button type="button" class="text-btn" data-sync="pick">' + esc(OD.user() || 'Folder') + '</button>' : '<button type="button" class="text-btn" data-sync="signout">Sign out</button>')
-            : `<button type="submit" class="secondary-btn">${FOLDER ? 'Choose folder' : 'Sign in'}</button>`
+            : `<button type="submit" class="secondary-btn">${FOLDER ? 'Choose folder' : 'Sign in'}</button>${FOLDER ? '<button type="button" class="secondary-btn" data-sync="files">Choose files</button>' : ''}`
         }
       </form>
       ${s2 === 'no-client' || st.showClient ? `<p class="sync-status"><code>${esc(OD.redirectUri())}</code></p>` : ''}
@@ -392,9 +392,12 @@
     if (b.dataset.sync === 'now') {
       b.blur();
       await syncNow();
+    } else if (b.dataset.sync === 'files') {
+      b.blur();
+      OD.signIn('files');
     } else if (b.dataset.sync === 'pick') {
       b.blur();
-      OD.signIn();
+      OD.signIn(/ files$/.test(OD.user()) ? 'files' : '');
     } else if (b.dataset.sync === 'signout') {
       OD.signOut();
       st.peers = [];

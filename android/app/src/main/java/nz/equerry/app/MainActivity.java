@@ -41,6 +41,10 @@ public class MainActivity extends Activity {
     private static final String START = "https://" + HOST + "/www/index.html";
     private static final int PICK_FOLDER = 1;
     private static final int PICK_FILE = 2;
+    private static final int PICK_SYNC_FILES = 3;
+    private static final int CREATE_OWN_FILE = 4;
+    private static final int RW = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+    private String ownName = "Phone.json";
 
     private WebView web;
     private WebViewAssetLoader assets;
@@ -124,13 +128,71 @@ public class MainActivity extends Activity {
         if (req == PICK_FILE) {
             if (fileCallback != null) fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
             fileCallback = null;
+        } else if (req == PICK_SYNC_FILES) {
+            // The other computers' files, picked one by one where a folder can't be.
+            JSONArray keep = new JSONArray();
+            boolean haveOwn = false;
+            if (res == RESULT_OK && data != null) {
+                java.util.List<Uri> uris = new java.util.ArrayList<>();
+                if (data.getClipData() != null)
+                    for (int i = 0; i < data.getClipData().getItemCount(); i++) uris.add(data.getClipData().getItemAt(i).getUri());
+                else if (data.getData() != null) uris.add(data.getData());
+                for (Uri u : uris) {
+                    try {
+                        getContentResolver().takePersistableUriPermission(u, RW);
+                    } catch (SecurityException e) {
+                        try {
+                            getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        } catch (SecurityException e2) {
+                            // only for now
+                        }
+                    }
+                    keep.put(u.toString());
+                    DocumentFile f = DocumentFile.fromSingleUri(this, u);
+                    if (f != null && ownName.equals(f.getName())) haveOwn = true;
+                }
+            }
+            if (keep.length() == 0) {
+                web.evaluateJavascript("window.EquerryFolderPicked && EquerryFolderPicked(false)", null);
+                return;
+            }
+            prefs.edit().remove("folder").putString("files", keep.toString()).apply();
+            if (haveOwn) {
+                web.evaluateJavascript("window.EquerryFolderPicked && EquerryFolderPicked(true)", null);
+                return;
+            }
+            // Then this phone's own file, made next to them.
+            Intent c = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            c.addCategory(Intent.CATEGORY_OPENABLE);
+            c.setType("application/json");
+            c.putExtra(Intent.EXTRA_TITLE, ownName);
+            startActivityForResult(c, CREATE_OWN_FILE);
+        } else if (req == CREATE_OWN_FILE) {
+            boolean ok = false;
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                Uri u = data.getData();
+                try {
+                    getContentResolver().takePersistableUriPermission(u, RW);
+                } catch (SecurityException e) {
+                    // only for now
+                }
+                try {
+                    JSONArray keep = new JSONArray(prefs.getString("files", "[]"));
+                    keep.put(u.toString());
+                    prefs.edit().putString("files", keep.toString()).putString("ownFile", u.toString()).apply();
+                    ok = true;
+                } catch (Exception e) {
+                    // leave as is
+                }
+            }
+            web.evaluateJavascript("window.EquerryFolderPicked && EquerryFolderPicked(" + ok + ")", null);
         } else if (req == PICK_FOLDER) {
             boolean ok = false;
             if (res == RESULT_OK && data != null && data.getData() != null) {
                 Uri tree = data.getData();
                 try {
                     getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-                    prefs.edit().putString("folder", tree.toString()).apply();
+                    prefs.edit().remove("files").remove("ownFile").putString("folder", tree.toString()).apply();
                     ok = true;
                 } catch (SecurityException e) {
                     // not kept: ask again next time
@@ -147,6 +209,34 @@ public class MainActivity extends Activity {
         return d != null && d.canRead() ? d : null;
     }
 
+    /** Files picked one by one (no folder): name → file. */
+    private java.util.List<DocumentFile> pickedFiles() {
+        java.util.List<DocumentFile> out = new java.util.ArrayList<>();
+        try {
+            JSONArray a = new JSONArray(prefs.getString("files", "[]"));
+            for (int i = 0; i < a.length(); i++) {
+                DocumentFile f = DocumentFile.fromSingleUri(this, Uri.parse(a.getString(i)));
+                if (f != null && f.exists()) out.add(f);
+            }
+        } catch (Exception e) {
+            // none
+        }
+        return out;
+    }
+
+    private java.util.List<DocumentFile> syncFiles() {
+        DocumentFile d = folder();
+        if (d == null) return pickedFiles();
+        java.util.List<DocumentFile> out = new java.util.ArrayList<>();
+        for (DocumentFile f : d.listFiles()) if (f.isFile()) out.add(f);
+        return out;
+    }
+
+    private DocumentFile byName(String name) {
+        for (DocumentFile f : syncFiles()) if (name.equals(f.getName())) return f;
+        return null;
+    }
+
     private DocumentFile find(DocumentFile dir, String name) {
         for (DocumentFile f : dir.listFiles()) if (name.equals(f.getName()) && f.isFile()) return f;
         return null;
@@ -159,13 +249,27 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public boolean hasFolder() {
-            return folder() != null;
+            return folder() != null || prefs.contains("files");
+        }
+
+        @JavascriptInterface
+        public void pickFiles(String own) {
+            if (safeName(own)) ownName = own;
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                i.addFlags(RW | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                startActivityForResult(i, PICK_SYNC_FILES);
+            });
         }
 
         @JavascriptInterface
         public String folderName() {
             DocumentFile d = folder();
-            return d == null || d.getName() == null ? "" : d.getName();
+            if (d == null) return prefs.contains("files") ? pickedFiles().size() + " files" : "";
+            return d.getName() == null ? "" : d.getName();
         }
 
         @JavascriptInterface
@@ -179,30 +283,29 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void forgetFolder() {
-            String t = prefs.getString("folder", null);
-            if (t != null) {
+            for (android.content.UriPermission p : getContentResolver().getPersistedUriPermissions()) {
                 try {
-                    getContentResolver().releasePersistableUriPermission(Uri.parse(t), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                    getContentResolver().releasePersistableUriPermission(p.getUri(), RW);
                 } catch (SecurityException e) {
                     // already gone
                 }
             }
-            prefs.edit().remove("folder").apply();
+            prefs.edit().remove("folder").remove("files").remove("ownFile").apply();
         }
 
         @JavascriptInterface
         public String list() {
             try {
-                DocumentFile d = folder();
-                if (d == null) return "ERR:No folder";
+                if (!hasFolder()) return "ERR:No folder";
                 JSONArray out = new JSONArray();
-                for (DocumentFile f : d.listFiles()) {
+                for (DocumentFile f : syncFiles()) {
                     String n = f.getName();
                     if (!f.isFile() || !safeName(n)) continue;
                     JSONObject o = new JSONObject();
                     o.put("name", n);
                     o.put("size", f.length());
                     o.put("modified", f.lastModified());
+                    o.put("own", f.getUri().toString().equals(prefs.getString("ownFile", "")));
                     out.put(o);
                 }
                 return out.toString();
@@ -214,9 +317,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String read(String name) {
             try {
-                DocumentFile d = folder();
-                if (d == null) return "ERR:No folder";
-                DocumentFile f = safeName(name) ? find(d, name) : null;
+                if (!hasFolder()) return "ERR:No folder";
+                DocumentFile f = safeName(name) ? byName(name) : null;
                 if (f == null) return "ERR:No such file";
                 try (InputStream in = getContentResolver().openInputStream(f.getUri())) {
                     ByteArrayOutputStream buf = new ByteArrayOutputStream();
@@ -233,11 +335,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String write(String name, String text) {
             try {
-                DocumentFile d = folder();
-                if (d == null) return "ERR:No folder";
+                if (!hasFolder()) return "ERR:No folder";
                 if (!safeName(name)) return "ERR:Bad name";
-                DocumentFile f = find(d, name);
-                if (f == null) f = d.createFile("application/octet-stream", name);
+                DocumentFile d = folder();
+                DocumentFile f = byName(name);
+                if (f == null && d == null && prefs.contains("ownFile")) f = DocumentFile.fromSingleUri(MainActivity.this, Uri.parse(prefs.getString("ownFile", "")));
+                if (f == null && d != null) f = d.createFile("application/octet-stream", name);
                 if (f == null) return "ERR:Could not create " + name;
                 try (OutputStream out = getContentResolver().openOutputStream(f.getUri(), "wt")) {
                     out.write(text.getBytes(StandardCharsets.UTF_8));

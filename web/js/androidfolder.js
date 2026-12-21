@@ -30,8 +30,11 @@
     clientId: () => 'folder',
     setClientId() {},
     redirectUri: () => '',
-    async signIn() {
-      A.pickFolder();
+    // 'files' when OneDrive won't hand over a whole folder: pick the other
+    // computers' files, then the app makes this phone's own file next to them.
+    async signIn(how) {
+      if (how === 'files') A.pickFiles((localStorage.getItem('equerry-sync-device') || 'Phone').replace(/[^A-Za-z0-9 _-]/g, '-') + '.json');
+      else A.pickFolder();
     },
     signOut() {
       A.forgetFolder();
@@ -41,7 +44,7 @@
       return false;
     },
     async list() {
-      return JSON.parse(call(() => A.list()) || '[]').map((f) => ({ name: f.name, size: f.size, modified: f.modified, etag: f.modified + ':' + f.size }));
+      return JSON.parse(call(() => A.list()) || '[]').map((f) => ({ name: f.name, size: f.size, modified: f.modified, own: !!f.own, etag: f.modified + ':' + f.size }));
     },
     async read(f) {
       return call(() => A.read(f.name));
