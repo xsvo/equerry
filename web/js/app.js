@@ -68,6 +68,11 @@
 
   // ---------- theme ----------
   function applyTheme() {
+    // The phone starts dark; Appearance can still change it.
+    if (window.HT_PHONE && !localStorage.getItem('equerry-phone-theme')) {
+      localStorage.setItem('equerry-phone-theme', '1');
+      if ((S.getState().settings.theme || 'auto') === 'auto') S.getState().settings.theme = 'dark';
+    }
     const t = S.getState().settings.theme || 'auto';
     if (t === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);

@@ -101,17 +101,22 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        // Android 15 draws apps under the status and navigation bars: keep the page clear of them.
-        web.setOnApplyWindowInsetsListener((View v, WindowInsets in) -> {
+        // Android 15 draws apps under the status and navigation bars: a frame
+        // padded by their size keeps the page clear of them (a WebView's own
+        // padding does not move the page).
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        frame.setBackgroundColor(0xFF0D0D0D);
+        frame.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        frame.setOnApplyWindowInsetsListener((View v, WindowInsets in) -> {
             if (Build.VERSION.SDK_INT >= 30) {
-                Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
+                Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout());
                 v.setPadding(b.left, b.top, b.right, b.bottom);
             } else {
                 v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
             }
-            return in;
+            return in.consumeSystemWindowInsets();
         });
-        setContentView(web);
+        setContentView(frame);
         if (saved == null) web.loadUrl(START);
         else web.restoreState(saved);
     }
