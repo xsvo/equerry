@@ -23,6 +23,8 @@
     'health', 'gym', 'flares', 'standards',
     // Money
     'money',
+    // Contacts (pictures go separately, as small copies: contactThumbs)
+    'contacts',
   ];
   // Lifespan strip on Today.
   // and where you live (Outside, and the life expectancy it uses).
@@ -106,6 +108,7 @@
       if (state.settings && state.settings[k] != null && state.settings[k] !== '') s[k] = state.settings[k];
     });
     o.settings = s;
+    if (window.Contacts && Contacts.thumbsForSync) o.contactThumbs = Contacts.thumbsForSync();
     return JSON.parse(JSON.stringify(o));
   }
 
@@ -254,6 +257,11 @@
         merged = merge3(base, merged, remote, (p.savedAt || 0) > (+state.savedAt || 0));
         bases[p.device] = { savedAt: p.savedAt, data: p.data, etag: p.etag };
       });
+      // Contact pictures are not part of the saved data: they go to the picture store.
+      const thumbs = merged.contactThumbs;
+      delete merged.contactThumbs;
+      delete local.contactThumbs;
+      if (thumbs && window.Contacts && Contacts.applyThumbs) Contacts.applyThumbs(thumbs).catch(() => {});
       if (!eq(merged, local)) {
         const next = Object.assign({}, state, merged, { settings: Object.assign({}, state.settings, merged.settings || {}) });
         KEYS.forEach((k) => {
@@ -430,6 +438,9 @@
     lastPushed = null;
     await syncNow();
   }
+  // New small picture copies ready: send them.
+  document.addEventListener('ht-thumbs', () => (active ? schedulePush() : null));
+  document.addEventListener('ht-saved-quiet', () => (active ? schedulePush() : null));
   if (PHONE && active) {
     OD.onChange(() => {
       paint();

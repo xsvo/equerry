@@ -9,6 +9,15 @@
   'use strict';
   const A = window.EquerryAndroid;
   if (!A) return;
+  // Links and chats open in the phone's own apps (Instagram, Discord, WhatsApp…) or its browser.
+  window.open = function (u) {
+    try {
+      A.openUrl(new URL(String(u), location.href).href);
+    } catch (e) {
+      /* nothing can open it */
+    }
+    return null;
+  };
   const listeners = new Set();
   const emit = () => listeners.forEach((f) => f());
   let lastErr = '';

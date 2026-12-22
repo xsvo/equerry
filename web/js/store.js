@@ -1180,6 +1180,8 @@
   // Save without re-rendering the page (Reader: read/star flags, summaries).
   function saveQuiet() {
     persist();
+    // Saved without a redraw: sync (js/sync.js) still needs to hear of it.
+    document.dispatchEvent(new Event('ht-saved-quiet'));
   }
   function getState() {
     return state;

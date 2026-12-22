@@ -4,8 +4,8 @@ html.phone .nav-btn:not([data-phone]) { display: none; }
 @media (max-width: 760px) {
   html.phone .topbar { padding: 6px 8px 4px; gap: 2px; flex-wrap: wrap; backdrop-filter: none; background: var(--page); }
   html.phone .brand { display: none; }
-  html.phone .nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; width: 100%; }
-  html.phone .nav-btn { padding: 11px 2px; font-size: 0.92rem; text-align: center; border-radius: 8px; }
+  html.phone .nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; width: 100%; }
+  html.phone .nav-btn { padding: 11px 1px; font-size: clamp(11px, 3.3vw, 15px); text-align: center; border-radius: 8px; }
   html.phone main { padding: 12px 10px 24px; }
   html.phone .card { border-radius: 10px; }
   html.phone button, html.phone input, html.phone select, html.phone textarea { font-size: 16px; }
@@ -83,4 +83,30 @@ html.phone .nav-btn:not([data-phone]) { display: none; }
 @media (max-width: 760px) {
   html.phone .columns .column-head h2 { display: none; }
   html.phone .columns .column-head { justify-content: flex-end; }
+}
+
+/* Contacts: add, import and filter on top, then the people, then the filter lists. */
+@media (max-width: 760px) {
+  html.phone .contacts-page { display: flex; flex-direction: column; align-items: stretch; }
+  html.phone .ct-d-lists, html.phone .ct-d-top { grid-template-columns: minmax(0, 1fr); }
+  html.phone .contacts-page > .ct-side { display: contents; }
+  html.phone .contacts-page .ct-side > * { order: 2; }
+  html.phone .contacts-page .ct-side > .ct-side-top { order: 0; display: flex; gap: 8px; }
+  html.phone .contacts-page .ct-side-top .lb-add-btn { flex: 1 1 0; margin: 0; }
+  html.phone .contacts-page .ct-side > .lb-search { order: 0; }
+  html.phone .contacts-page > .ct-main { order: 1; min-width: 0; margin-bottom: 18px; }
+  html.phone .contacts-page .lb-views { flex-wrap: wrap; }
+  html.phone .ct-add-loc { display: flex; flex-wrap: wrap; max-width: 100%; }
+  html.phone .ct-add-loc input { flex: 1 1 80px; min-width: 0; width: auto; }
+  html.phone .ct-add-soc select { max-width: 45%; }
+  html.phone .modal-backdrop { padding: 8px; box-sizing: border-box; }
+  html.phone .modal { width: 100%; max-width: 100%; box-sizing: border-box; padding-left: 14px; padding-right: 14px; }
+  html.phone .modal .ct-d-list li { flex-wrap: wrap; min-width: 0; }
+  html.phone .ct-table-wrap { overflow-x: auto; max-width: 100%; }
+  html.phone table.ct-table { display: table; }
+}
+@media (max-width: 760px) {
+  html.phone .ct-score { white-space: nowrap; flex: none; }
+  html.phone .contacts-page .ct-side > .ct-side-top { flex-direction: row; }
+  html.phone .contacts-page .ct-side-top .lb-add-btn { width: auto; }
 }

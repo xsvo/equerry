@@ -79,7 +79,7 @@
   }
 
   // ---------- top-level render ----------
-  const PHONE_VIEWS = ['board', 'stats', 'diary', 'health', 'money', 'data'];
+  const PHONE_VIEWS = ['board', 'stats', 'diary', 'health', 'money', 'contacts', 'data'];
   function render() {
     applyTheme();
     if (window.HT_PHONE && !PHONE_VIEWS.includes(ui.view)) ui.view = 'board';

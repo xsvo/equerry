@@ -252,6 +252,20 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** A chat or link in the app for it (Instagram, Discord, WhatsApp…) or the browser. */
+        @JavascriptInterface
+        public void openUrl(String url) {
+            runOnUiThread(() -> {
+                try {
+                    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Exception e) {
+                    // nothing can open it
+                }
+            });
+        }
+
         @JavascriptInterface
         public boolean hasFolder() {
             return folder() != null || prefs.contains("files");
