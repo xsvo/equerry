@@ -902,6 +902,21 @@
   const RECORD_AGE = 122.45; // Jeanne Calment, 1875-1997
   const YEAR_MS = 365.2425 * 864e5;
 
+  // No location set (a new phone): the country from the device's time zone.
+  const ZONE_CC = {
+    'Pacific/Auckland': 'NZ', 'Pacific/Chatham': 'NZ', 'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU', 'Australia/Hobart': 'AU', 'Australia/Darwin': 'AU',
+    'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'Europe/Amsterdam': 'NL', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Helsinki': 'FI', 'Europe/Zurich': 'CH', 'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE', 'Europe/Lisbon': 'PT', 'Europe/Warsaw': 'PL',
+    'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Mexico_City': 'MX', 'America/Sao_Paulo': 'BR', 'America/Argentina/Buenos_Aires': 'AR', 'America/Santiago': 'CL',
+    'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN', 'Asia/Singapore': 'SG', 'Asia/Kolkata': 'IN', 'Asia/Hong_Kong': 'HK', 'Asia/Jerusalem': 'IL', 'Pacific/Fiji': 'FJ', 'Pacific/Apia': 'WS', 'Pacific/Tongatapu': 'TO',
+  };
+  function countryFromZone() {
+    try {
+      return ZONE_CC[Intl.DateTimeFormat().resolvedOptions().timeZone] || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   function lifespanFacts() {
     const st = S.getState().settings;
     const H = window.HealthData;
@@ -909,7 +924,8 @@
     let age = null;
     if (p.birth) age = (Date.now() - S.parseKey(p.birth).getTime()) / YEAR_MS;
     else if (p.age != null) age = p.age + 0.5;
-    const cc = LIFE_EXP[(st.envCountry || '').toUpperCase()] ? (st.envCountry || '').toUpperCase() : '';
+    const code = (st.envCountry || countryFromZone() || '').toUpperCase();
+    const cc = LIFE_EXP[code] ? code : '';
     const le = LIFE_EXP[cc];
     const avg = p.sex === 'm' ? le[0] : p.sex === 'f' ? le[1] : (le[0] + le[1]) / 2;
     // Sleep: your own setting, else the Garmin average over the last 90 days, else 8 h.

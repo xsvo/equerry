@@ -25,7 +25,8 @@
     'money',
   ];
   // Lifespan strip on Today.
-  const SETTING_KEYS = ['lifeWorkH', 'lifeSleepH', 'lifeRetire'];
+  // and where you live (Outside, and the life expectancy it uses).
+  const SETTING_KEYS = ['lifeWorkH', 'lifeSleepH', 'lifeRetire', 'envCountry', 'envLat', 'envLon', 'envPlace', 'envElev'];
   const PHONE = !!window.HT_PHONE;
   const served = /^https?:$/.test(location.protocol) && !PHONE;
   // The phone: a folder handed over by the Android app, else OneDrive itself.
@@ -101,7 +102,8 @@
     });
     const s = {};
     SETTING_KEYS.forEach((k) => {
-      if (state.settings && state.settings[k] !== undefined) s[k] = state.settings[k];
+      // Unset (null / empty) is left out, so it never overwrites another computer's value.
+      if (state.settings && state.settings[k] != null && state.settings[k] !== '') s[k] = state.settings[k];
     });
     o.settings = s;
     return JSON.parse(JSON.stringify(o));

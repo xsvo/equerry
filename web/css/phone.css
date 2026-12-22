@@ -44,3 +44,6 @@ html.phone .nav-btn:not([data-phone]) { display: none; }
 @media (max-width: 760px) {
   html.phone .lm-mark.lm-ten:not(.lm-twenty) b { display: none; }
 }
+@media (max-width: 760px) {
+  html.phone .life-strip { margin-top: 26px; }
+}
