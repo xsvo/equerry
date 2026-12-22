@@ -1087,7 +1087,8 @@
     let marks = '';
     for (let a = Math.ceil((age + 0.6) / 5) * 5; a <= 120; a += 5) {
       const v = at(a);
-      const cls = `lm-mark${a % 10 === 0 ? ' lm-ten' : ''}${a > end ? ' lm-past' : ''}`;
+      // lm-near: too close to the now label to fit a label of its own on a phone.
+      const cls = `lm-mark${a % 10 === 0 ? ' lm-ten' : ''}${a > end ? ' lm-past' : ''}${a - age < 7 ? ' lm-near' : ''}${a % 20 === 0 ? ' lm-twenty' : ''}`;
       marks += `<span class="${cls}" style="left:${pc(a)}%" data-tip="${esc(tip(a, v))}"><b>${short(v.total)}</b><em>${a}</em></span>`;
     }
     const now = at(age);
