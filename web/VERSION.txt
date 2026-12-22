@@ -1,2 +1,2 @@
-Equerry build 2026-12-22.2
+Equerry build 2026-12-22.3
 The same build number shows next to "Equerry" at the top left of the app.

@@ -47,3 +47,40 @@ html.phone .nav-btn:not([data-phone]) { display: none; }
 @media (max-width: 760px) {
   html.phone .life-strip { margin-top: 26px; }
 }
+
+/* Mood, Energy, Body: one line each, the options sharing the width (build 2026-12-22.2). */
+@media (max-width: 760px) {
+  html.phone .mood-picker, html.phone .body-row.sym-row { flex-wrap: nowrap; gap: 4px; align-items: stretch; }
+  html.phone .mood-picker .mood-label, html.phone .sym-row .mood-label { flex: 0 0 40px; align-self: center; font-size: 11px; margin-right: 0; }
+  html.phone button.mood-btn, html.phone button.sym-btn {
+    flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; padding: 9px 2px; border-radius: 10px;
+    font-size: clamp(10.5px, 3.05vw, 14px); line-height: 1.15; overflow-wrap: normal; word-break: normal;
+  }
+  html.phone .mood-btn i { display: none; }
+  html.phone .mood-btn { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--mood) 75%, transparent); }
+  html.phone .mood-btn.on { box-shadow: inset 0 0 0 2px var(--mood); }
+  html.phone .sym-btn { flex-direction: column; gap: 1px; }
+  html.phone .sym-btn .sym-box { display: none; }
+  html.phone .sym-btn .sym-note { font-size: 10px; margin: 0; }
+  html.phone .sym-btn.on { box-shadow: inset 0 0 0 1px var(--critical); }
+  /* Area trajectory: the lines take all the width the labels leave. */
+  html.phone .traj-labels { width: 92px; }
+  html.phone .traj-body { gap: 6px; }
+}
+
+/* Dailies, To-dos, Rewards: swipe between them (js/phone.js). */
+@media (max-width: 760px) {
+  html.phone .columns {
+    display: flex; gap: 12px; align-items: flex-start;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  }
+  html.phone .columns::-webkit-scrollbar { display: none; }
+  html.phone .columns > .column { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  html.phone .panel-tabs { display: flex; width: 100%; margin: 0 0 8px; }
+  html.phone .panel-tabs button { flex: 1 1 0; padding: 8px 4px; }
+}
+@media (max-width: 760px) {
+  html.phone .columns .column-head h2 { display: none; }
+  html.phone .columns .column-head { justify-content: flex-end; }
+}
